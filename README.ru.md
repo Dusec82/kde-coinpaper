@@ -1,4 +1,4 @@
-# Coinpaper Live для Plasma 6 · 0.1.0-alpha.1
+# Coinpaper Live для Plasma 6 · 0.1.0-alpha.2
 
 [English](README.md) · [Версия ядра](package/contents/core/origin.json) · [Источники](package/contents/core/ORIGIN.md)
 
@@ -11,7 +11,7 @@
 В каталоге с ZIP выполните от обычного пользователя команду установки.
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.0-alpha.1.zip
+kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.0-alpha.2.zip
 ```
 
 В параметрах системы откройте «Обои», выберите экран и тип «Coinpaper Live». Можно применить настройки ко всем экранам. Поиск города берёт первое совпадение в локальном справочнике. Подходят «Москва» и «Moscow». Пустое поле соответствует Москве. Отключение анимации сохраняет обновление цен.

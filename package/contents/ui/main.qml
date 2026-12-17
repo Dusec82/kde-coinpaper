@@ -9,7 +9,7 @@ WallpaperItem {
     readonly property string symbol: ["BTC","ETH","SOL"].includes(configuration.Symbol) ? configuration.Symbol : "BTC"
     readonly property string period: ["1H","24H","7D","30D"].includes(configuration.Period) ? configuration.Period : "24H"
     readonly property string pair: symbol + " " + period
-    readonly property string worker: "timeout 22s python3 -I '" + decodeURIComponent(Qt.resolvedUrl("../worker.py").toString().slice(7)).replace(/'/g, "'\\''") + "' "
+    readonly property string worker: "timeout 22s python3 -I -B '" + decodeURIComponent(Qt.resolvedUrl("../worker.py").toString().slice(7)).replace(/'/g, "'\\''") + "' "
     readonly property string request: worker + "poll " + pair
     readonly property string cached: worker + "cache " + pair
     // Pass only a percent-encoded argument, including shell metacharacters.

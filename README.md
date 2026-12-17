@@ -1,4 +1,4 @@
-# Coinpaper Live for Plasma 6 · 0.1.0-alpha.1
+# Coinpaper Live for Plasma 6 · 0.1.0-alpha.2
 
 [Русский](README.ru.md) · [Bundled core](package/contents/core/origin.json) · [Credits](package/contents/core/ORIGIN.md)
 
@@ -16,7 +16,7 @@ and JetBrainsMono Nerd Font match the reference. No separate core installation i
 From the directory containing the ZIP, run as your desktop user:
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.0-alpha.1.zip
+kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.0-alpha.2.zip
 ```
 
 Open Wallpaper in System Settings and choose Coinpaper Live as the wallpaper type.
