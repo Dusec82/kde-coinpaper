@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Id": "org.dusec.coinpaper",
+        "Name": "Coinpaper Live",
+        "Description": "Animated cryptocurrency charts with live USD prices",
+        "Description[ru]": "Анимированные графики криптовалют с котировками в долларах",
+        "Icon": "office-chart-line",
+        "Authors": [{"Name": "dusec"}],
+        "License": "MIT",
+        "Version": "0.1.0-alpha.1"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell"
+}
