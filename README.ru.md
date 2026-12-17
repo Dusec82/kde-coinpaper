@@ -33,4 +33,9 @@ python3 build.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-Сборка проверяет файлы ядра и сохраняет ZIP в dist. Для восстановления встроенных файлов выполните `python3 build.py ../coinpaper-core`. Нужен тег ядра v0.1.0-alpha.1 на коммите `80c09bb7ba3625f43894f8502e2a3ad7a7e882ba`. См. [MIT](LICENSE), [SunCalc](package/contents/core/data/SunCalc-LICENSE.txt) и [источники данных](package/contents/core/data/NOTICE.md).
+Сборка проверяет [core.lock](core.lock) и сохраняет ZIP в dist.
+Команда `python3 -B delivery.py ../coinpaper-core` сравнивает файлы с исходным тегом.
+Для обновления или отката в чистой рабочей копии добавьте к этой команде
+`--update ТЕГ ПОЛНЫЙ_ХЕШ`, затем повторите сборку и тесты. Нужны оба тега.
+Версия пакета KDE меняется отдельно. См. [автоматизацию](DELIVERY.md) и
+[лицензии](package/contents/core/ORIGIN.md).

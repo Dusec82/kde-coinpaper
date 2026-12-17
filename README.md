@@ -48,8 +48,9 @@ python3 build.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-The build verifies the pinned files and writes the ZIP to dist. Maintainers can
-restore the vendored files using `python3 build.py ../coinpaper-core`. This
-requires core tag v0.1.0-alpha.1 at `80c09bb7ba3625f43894f8502e2a3ad7a7e882ba`.
-See [MIT](LICENSE), [SunCalc](package/contents/core/data/SunCalc-LICENSE.txt)
-and [data sources](package/contents/core/data/NOTICE.md).
+The build checks [core.lock](core.lock) and writes the ZIP to dist.
+Run `python3 -B delivery.py ../coinpaper-core` to compare against the original
+tag. To update or roll back from a clean checkout, append
+`--update TAG FULL_COMMIT_SHA` to that command, then rebuild and retest.
+Both tags must be present. The KDE package version changes separately.
+See [automation](DELIVERY.md) and the [licenses](package/contents/core/ORIGIN.md).
