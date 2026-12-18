@@ -1,33 +1,56 @@
-# Coinpaper Live for Plasma 6 · 0.1.0-alpha.3
+# Coinpaper Live for Plasma 6 · 0.1.0
 
 [Русский](README.ru.md) · [Bundled core](package/contents/core/origin.json) · [Credits](package/contents/core/ORIGIN.md)
 
 A wallpaper with live USD charts for BTC, ETH and SOL. Select Aurora, Landscape,
 Zen, Terminal or Blueprint and a 1H, 24H, 7D or 30D range for each display.
 
-## Test locally
+![Aurora](docs/Aurora.png)
 
-Tested with Plasma 6.8.3, Qt 6.12.1 and Python 3.14 on Linux in a virtual KWin
-Wayland session. Requires the Plasma 5 Support **executable** data engine for
+[Download the wallpaper ZIP](https://github.com/Dusec82/kde-coinpaper/releases/download/v0.1.0/org.dusec.coinpaper-0.1.0.zip)
+
+<details>
+<summary>Other scenes with sample prices</summary>
+
+| Landscape | Zen |
+| --- | --- |
+| ![Landscape](docs/Landscape-small.png) | ![Zen](docs/Zen-small.png) |
+| Terminal | Blueprint |
+| ![Terminal](docs/Terminal-small.png) | ![Blueprint](docs/Blueprint-small.png) |
+
+</details>
+
+## Installation
+
+Coinpaper requires the Plasma 5 Support **executable** data engine for
 Plasma 6 (plasma5support on Arch), Python 3 with SQLite and TLS, GNU timeout,
 KPackage tools and a graphics backend supporting Qt Quick shaders. Adwaita Sans
 and JetBrainsMono Nerd Font match the reference. No separate core installation is needed.
 
-From the directory containing the ZIP, run as your desktop user:
+Download the wallpaper ZIP from the release assets and leave it compressed. In the download directory, run the following command as your desktop user without sudo.
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.0-alpha.3.zip
+kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.0.zip
 ```
 
 Open Wallpaper in System Settings and choose Coinpaper Live as the wallpaper type.
-Choose a display or apply to all. The city field uses the first match in the
+Choose a display or apply to all. The Landscape scene uses the first city match in the
 offline index. Try Moscow or Москва. An empty field defaults to Moscow.
 The animation checkbox controls motion. Price updates continue with motion off.
 
 If a desktop widget covers the latest quote time, enable **Center quote time** for that display. The stale data warning moves with it. Both stay on the right by default.
 
-To update, replace `-i` with `-u` and use the new ZIP. Switch all displays to
-another wallpaper before removing the package.
+## Update and removal
+
+To update an existing installation, run
+
+```sh
+kpackagetool6 -t Plasma/Wallpaper -u ./org.dusec.coinpaper-0.1.0.zip
+```
+
+Sign out of Plasma and back in to load the new version. If you extracted the ZIP, open the folder containing `metadata.json` and `contents/` and use `.` in place of the archive name. If the error shows an empty plugin name, check the file path. List installed wallpapers with `kpackagetool6 -t Plasma/Wallpaper -l`.
+
+Switch all displays to another wallpaper before removing the package.
 
 ```sh
 kpackagetool6 -t Plasma/Wallpaper -r org.dusec.coinpaper
@@ -40,8 +63,9 @@ pair polls once a minute. Requests go to Coinbase, then Kraken or Bitstamp
 on failure, with the instrument and time interval. No keys are needed. City
 search is local. Snapshots remain under `$XDG_CACHE_HOME/kde-coinpaper`
 (default `~/.cache/kde-coinpaper`) after removal. Offline data is marked stale
-after 15 minutes. A failed request retries on the next cycle. Sleep, physical
-hotplug and performance on real desktops still need testing.
+after 15 minutes. A failed request retries on the next cycle.
+
+MX Linux tests with Plasma 6.3.6 Wayland on alpha.3 covered 125%, 150% and 200% scaling, different scenes on two monitors and resume. Installation and settings migration for 0.1.0 were tested in isolated Plasma 6.8.3 Wayland sessions. Plasma process memory may stay elevated after repeated 4K monitor connections. In the lab, the allocator retained a substantial amount of free memory.
 
 ## Development
 
