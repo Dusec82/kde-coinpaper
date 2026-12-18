@@ -5,12 +5,15 @@ repository with all tags. The first alpha uses the original 25-file list.
 Later tags must match the reviewed list in delivery.py and runtime.txt.
 If upstream changes this list, review and adapt the importer first.
 
-For GitHub use public Dusec82/coinpaper-core and Dusec82/kde-coinpaper.
-Make sure the workflow files exist on the default branches before enabling
-dispatch. During initial testing develop holds both workflows. The core sends
-`coinpaper-core-release` with `tag` and `commit`. Configure its KDE_DISPATCH_TOKEN
-only for the target repo. Enable PR creation by Actions in the KDE repo.
-Manual runs of the KDE workflow take the same two fields.
+On develop, KDE checks public Core releases twice daily (11:13 and 23:13 UTC).
+The newest published release, including a prerelease, needs a successful
+Core release run for the same tag and commit. Run the workflow with both
+inputs blank to check immediately. A previous PR for the version, even if
+closed, prevents automatic resubmission.
+
+Enable PR creation by Actions in KDE. Scheduled checks use the built-in
+token. Explicit tag and commit inputs and the optional repository_dispatch
+event remain available for manual or immediate delivery.
 
 The read-only job verifies the existing pin, prepares a candidate on develop,
 builds the ZIP and runs the KDE tests. The write job recreates the import from
@@ -27,12 +30,15 @@ ZIP собирается без сети. Сверка с Git требует р�
 перечни в delivery.py и runtime.txt. Изменения состава требуют проверки
 и отдельной адаптации импорта.
 
-Сценарии рассчитаны на публичные Dusec82/coinpaper-core и Dusec82/kde-coinpaper.
-До включения событий проверьте наличие файлов Actions на ветках по умолчанию.
-На этапе тестирования они находятся в develop. Ядро отправляет событие
-`coinpaper-core-release` с полями `tag` и `commit`. Ограничьте KDE_DISPATCH_TOKEN
-целевым репозиторием. В KDE разрешите Actions создавать запросы на слияние.
-При ручном запуске сценария KDE укажите те же два поля.
+В ветке develop KDE проверяет выпуски Core дважды в сутки (11:13 и 23:13 UTC).
+Учитывается последний опубликованный выпуск, включая предварительные версии.
+Нужен успешный запуск проверки выпуска Core для того же тега и коммита.
+Для немедленной проверки запустите сценарий с обоими пустыми полями.
+Если для версии уже открывали PR, даже закрытый, повторного PR не будет.
+
+В KDE разрешите Actions создавать PR. Для проверки по расписанию достаточно
+встроенного токена. Сохранены ручной ввод тега и полного хеша и возможность
+немедленной доставки через repository_dispatch.
 
 Задание с правами чтения сверяет текущую копию, готовит обновление от develop,
 собирает ZIP и запускает тесты. Задание с правом записи повторяет импорт от
