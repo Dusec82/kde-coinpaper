@@ -69,6 +69,11 @@ class WallpaperTest(unittest.TestCase):
             for name in archive.namelist():
                 self.assertEqual(archive.read(name), (package/name).read_bytes())
             controls = archive.read("contents/ui/config.qml").decode()
+            option = config.find(".//{*}entry[@name='CenterQuoteTime']")
+            self.assertEqual(option.attrib["type"], "Bool")
+            self.assertEqual(option.findtext("{*}default"), "false")
+            self.assertIn("centerQuoteTime: root.configuration.CenterQuoteTime",
+                          archive.read("contents/ui/main.qml").decode())
             for entry in config.findall(".//{*}entry"):
                 self.assertIn("cfg_"+entry.attrib["name"], controls)
             for name in ("data/cities.db", "data/NOTICE.md", "data/SunCalc-LICENSE.txt",

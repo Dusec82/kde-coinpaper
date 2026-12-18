@@ -1,4 +1,4 @@
-# Coinpaper Live for Plasma 6 · 0.1.0-alpha.2
+# Coinpaper Live for Plasma 6 · 0.1.0-alpha.3
 
 [Русский](README.ru.md) · [Bundled core](package/contents/core/origin.json) · [Credits](package/contents/core/ORIGIN.md)
 
@@ -16,13 +16,15 @@ and JetBrainsMono Nerd Font match the reference. No separate core installation i
 From the directory containing the ZIP, run as your desktop user:
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.0-alpha.2.zip
+kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.0-alpha.3.zip
 ```
 
 Open Wallpaper in System Settings and choose Coinpaper Live as the wallpaper type.
 Choose a display or apply to all. The city field uses the first match in the
 offline index. Try Moscow or Москва. An empty field defaults to Moscow.
 The animation checkbox controls motion. Price updates continue with motion off.
+
+If a desktop widget covers the latest quote time, enable **Center quote time** for that display. The stale data warning moves with it. Both stay on the right by default.
 
 To update, replace `-i` with `-u` and use the new ZIP. Switch all displays to
 another wallpaper before removing the package.

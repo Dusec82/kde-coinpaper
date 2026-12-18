@@ -1,5 +1,5 @@
 {
-  "tag": "v0.1.0-alpha.3",
-  "commit": "50f45d2fa689216a183cb3ee6de08f8893a28b59",
-  "origin_sha256": "daab2b2dd313ef504d0592fd413971a6b846ebf755d3c2c01a7094f246077901"
+  "tag": "v0.1.0",
+  "commit": "923214f2616c45e850d37b888d596a8f38abae88",
+  "origin_sha256": "eab53b3f1119b88310042860bd0a75ee81d9298aa41a6b387b1c826bded5671a"
 }
