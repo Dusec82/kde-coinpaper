@@ -13,6 +13,7 @@ Kirigami.FormLayout {
     property string cfg_Symbol
     property string cfg_Period
     property alias cfg_Motion: animation.checked
+    property alias cfg_CenterQuoteTime: centerTime.checked
     property alias cfg_City: city.text
     readonly property bool ru: Qt.locale().name.startsWith("ru")
     QQC.ComboBox {
@@ -42,5 +43,9 @@ Kirigami.FormLayout {
     QQC.CheckBox {
         id: animation
         text: form.ru ? "Анимация" : "Animation"
+    }
+    QQC.CheckBox {
+        id: centerTime
+        text: form.ru ? "Время котировки по центру" : "Center quote time"
     }
 }

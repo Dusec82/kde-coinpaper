@@ -6,6 +6,7 @@
     <entry name="Symbol" type="String"><default>BTC</default></entry>
     <entry name="Period" type="String"><default>24H</default></entry>
     <entry name="Motion" type="Bool"><default>true</default></entry>
+    <entry name="CenterQuoteTime" type="Bool"><default>false</default></entry>
     <entry name="City" type="String"><default>Moscow</default></entry>
   </group>
 </kcfg>

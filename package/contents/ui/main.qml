@@ -75,6 +75,7 @@ WallpaperItem {
         city: root.city
         now: root.clock
         motion: root.configuration.Motion
+        centerQuoteTime: root.configuration.CenterQuoteTime
         suspended: !root.visible
         staleText: root.ru ? "ДАННЫЕ УСТАРЕЛИ" : "STALE DATA"
     }
