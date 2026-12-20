@@ -60,7 +60,9 @@ WallpaperItem {
             if (!result.snapshot) return
             clock = Date.now()
             const next = Market.read(JSON.stringify(result.snapshot), clock/1000, symbol, symbol === "BTC" ? 0 : 2, period)
-            if (next && (!quote || quote.period !== period || quote.symbol !== symbol || next.end > quote.end))
+            // After a clock rollback the held snapshot can be ahead of valid responses.
+            if (next && (!quote || quote.period !== period || quote.symbol !== symbol
+                         || next.end > quote.end || quote.end > clock/1000 + 60))
                 quote = next
         } catch (error) {
             if (name === request) failed = true

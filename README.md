@@ -63,7 +63,8 @@ pair polls once a minute. Requests go to Coinbase, then Kraken or Bitstamp
 on failure, with the instrument and time interval. No keys are needed. City
 search is local. Snapshots remain under `$XDG_CACHE_HOME/kde-coinpaper`
 (default `~/.cache/kde-coinpaper`) after removal. Offline data is marked stale
-after 15 minutes. A failed request retries on the next cycle.
+after 15 minutes. After a clock rollback, a valid response replaces a quote
+more than 60 seconds ahead of the clock. A failed request retries on the next cycle.
 
 MX Linux tests with Plasma 6.3.6 Wayland on alpha.3 covered 125%, 150% and 200% scaling, different scenes on two monitors and resume. Installation and settings migration for 0.1.0 were tested in isolated Plasma 6.8.3 Wayland sessions. Plasma process memory may stay elevated after repeated 4K monitor connections. In the lab, the allocator retained a substantial amount of free memory.
 
