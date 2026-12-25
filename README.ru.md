@@ -1,4 +1,4 @@
-# Coinpaper Live для Plasma 6 · 0.1.0
+# Coinpaper Live для Plasma 6 · 0.1.1
 
 [English](README.md) · [Версия ядра](package/contents/core/origin.json) · [Источники](package/contents/core/ORIGIN.md)
 
@@ -6,7 +6,7 @@
 
 ![Aurora](docs/Aurora.png)
 
-[Скачать ZIP обоев](https://github.com/Dusec82/kde-coinpaper/releases/download/v0.1.0/org.dusec.coinpaper-0.1.0.zip)
+[Скачать ZIP обоев](https://github.com/Dusec82/kde-coinpaper/releases/download/v0.1.1/org.dusec.coinpaper-0.1.1.zip)
 
 <details>
 <summary>Другие сцены с тестовыми котировками</summary>
@@ -19,6 +19,12 @@
 
 </details>
 
+## Что нового в 0.1.1
+
+Coinpaper Core 0.1.2 быстрее рисует облака в Landscape, а при выбранном городе обновляет небо примерно раз в пять секунд. График и котировки обновляются как прежде.
+
+Ядро также пробует другую биржу, если по последним свечам видно, что сделок не было минимум пять минут. График за 24 часа обновляется после долгой паузы. При переводе часов назад обои помечают котировку, опережающую системное время больше чем на минуту, и заменяют её при получении корректных данных.
+
 ## Установка
 
 Нужны модуль Plasma 5 Support для Plasma 6 с движком **executable** (пакет plasma5support в Arch), Python 3 с SQLite и TLS, GNU timeout, инструменты KPackage и поддержка шейдеров Qt Quick. Для совпадения с эталоном используйте шрифты Adwaita Sans и JetBrainsMono Nerd Font. Ядро уже включено.
@@ -26,7 +32,7 @@
 Скачайте архив обоев из раздела Assets выпуска. Оставьте ZIP целым. Откройте терминал в папке с архивом и выполните команду без sudo.
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.0.zip
+kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.1.zip
 ```
 
 В параметрах системы откройте «Обои», выберите экран и тип «Coinpaper Live». Можно применить настройки ко всем экранам. В сцене Landscape используется первое совпадение в локальном справочнике городов. Подходят «Москва» и «Moscow». Пустое поле соответствует Москве. Отключение анимации сохраняет обновление цен.
@@ -38,7 +44,7 @@ kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.0.zip
 Для обновления установленной версии выполните
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -u ./org.dusec.coinpaper-0.1.0.zip
+kpackagetool6 -t Plasma/Wallpaper -u ./org.dusec.coinpaper-0.1.1.zip
 ```
 
 Выйдите из сеанса Plasma и войдите снова, чтобы загрузить новую версию. Если вы уже распаковали ZIP, откройте каталог с `metadata.json` и `contents/` и укажите `.` вместо имени архива. При ошибке с пустым именем плагина проверьте путь к файлу. Список установленных обоев покажет `kpackagetool6 -t Plasma/Wallpaper -l`.

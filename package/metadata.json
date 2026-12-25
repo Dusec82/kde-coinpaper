@@ -8,7 +8,7 @@
         "Icon": "office-chart-line",
         "Authors": [{"Name": "dusec"}],
         "License": "MIT",
-        "Version": "0.1.0"
+        "Version": "0.1.1"
     },
     "X-KDE-ParentApp": "org.kde.plasmashell"
 }

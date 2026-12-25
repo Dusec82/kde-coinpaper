@@ -1,4 +1,4 @@
-# Coinpaper Live for Plasma 6 · 0.1.0
+# Coinpaper Live for Plasma 6 · 0.1.1
 
 [Русский](README.ru.md) · [Bundled core](package/contents/core/origin.json) · [Credits](package/contents/core/ORIGIN.md)
 
@@ -7,7 +7,7 @@ Zen, Terminal or Blueprint and a 1H, 24H, 7D or 30D range for each display.
 
 ![Aurora](docs/Aurora.png)
 
-[Download the wallpaper ZIP](https://github.com/Dusec82/kde-coinpaper/releases/download/v0.1.0/org.dusec.coinpaper-0.1.0.zip)
+[Download the wallpaper ZIP](https://github.com/Dusec82/kde-coinpaper/releases/download/v0.1.1/org.dusec.coinpaper-0.1.1.zip)
 
 <details>
 <summary>Other scenes with sample prices</summary>
@@ -20,6 +20,12 @@ Zen, Terminal or Blueprint and a 1H, 24H, 7D or 30D range for each display.
 
 </details>
 
+## What's new in 0.1.1
+
+Coinpaper Core 0.1.2 draws the Landscape clouds faster and, with a city selected, updates the sky about every five seconds. The ridge and quotes keep their usual pace.
+
+The core also tries another exchange if the latest candles show at least five minutes without trades. The 24H chart can resume after a long pause. If the system clock moves back, the wallpaper marks quotes more than a minute ahead as stale and replaces them when valid data arrives.
+
 ## Installation
 
 Coinpaper requires the Plasma 5 Support **executable** data engine for
@@ -30,7 +36,7 @@ and JetBrainsMono Nerd Font match the reference. No separate core installation i
 Download the wallpaper ZIP from the release assets and leave it compressed. In the download directory, run the following command as your desktop user without sudo.
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.0.zip
+kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.1.zip
 ```
 
 Open Wallpaper in System Settings and choose Coinpaper Live as the wallpaper type.
@@ -45,7 +51,7 @@ If a desktop widget covers the latest quote time, enable **Center quote time** f
 To update an existing installation, run
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -u ./org.dusec.coinpaper-0.1.0.zip
+kpackagetool6 -t Plasma/Wallpaper -u ./org.dusec.coinpaper-0.1.1.zip
 ```
 
 Sign out of Plasma and back in to load the new version. If you extracted the ZIP, open the folder containing `metadata.json` and `contents/` and use `.` in place of the archive name. If the error shows an empty plugin name, check the file path. List installed wallpapers with `kpackagetool6 -t Plasma/Wallpaper -l`.
