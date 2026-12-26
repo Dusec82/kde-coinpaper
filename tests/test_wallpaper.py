@@ -53,6 +53,24 @@ class WallpaperTest(unittest.TestCase):
             self.assertFalse(self.poll()["failed"])
         self.assertEqual(candles.call_count, 5)
 
+    @patch.object(worker.quotes, "refresh")
+    def test_clock_hint_shared_with_cache_and_cleared(self, refresh):
+        refresh.side_effect = worker.quotes.ClockSkewError()
+        first = self.poll()
+        self.assertEqual(first, dict(snapshot=None, failed=True, clockSkew=True))
+        self.assertEqual(self.poll(), first)
+        refresh.assert_called_once()
+        cached = dict(worker.quotes.snapshot(self.rows, self.start), symbol="BTC")
+        worker.quotes.publish(self.directory/"btc.json", cached)
+        self.assertEqual(self.poll(), dict(first, snapshot=cached))
+        self.assertNotIn("clockSkew", self.poll(read_only=True))
+        refresh.side_effect = TimeoutError()
+        self.assertNotIn("clockSkew", self.poll("ETH"))
+        refresh.side_effect = None
+        refresh.return_value = cached
+        with patch.object(time, "time", return_value=time.time() + 61):
+            self.assertEqual(self.poll(), dict(snapshot=cached, failed=False))
+
     def test_invalid_key(self):
         for symbol in ("../BTC", "DOGE", ""):
             with self.assertRaises(ValueError):

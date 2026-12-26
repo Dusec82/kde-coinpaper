@@ -72,6 +72,8 @@ search is local. Snapshots remain under `$XDG_CACHE_HOME/kde-coinpaper`
 after 15 minutes. After a clock rollback, a valid response replaces a quote
 more than 60 seconds ahead of the clock. A failed request retries on the next cycle.
 
+If the wallpaper says “Check the system date and time”, check clock synchronization. Coinpaper keeps the last available quote and retries automatically.
+
 MX Linux tests with Plasma 6.3.6 Wayland on alpha.3 covered 125%, 150% and 200% scaling, different scenes on two monitors and resume. Installation and settings migration for 0.1.0 were tested in isolated Plasma 6.8.3 Wayland sessions. Plasma process memory may stay elevated after repeated 4K monitor connections. In the lab, the allocator retained a substantial amount of free memory.
 
 ## Development

@@ -20,11 +20,13 @@ WallpaperItem {
     property var quote: null
     property var city: null
     property bool failed: false
+    property bool clockSkew: false
     readonly property bool mismatch: !!quote && (quote.symbol !== symbol || quote.period !== period)
     // Plasma writes the symbol and period separately. Subscribe only once both settle.
     property string subscribed: ""
     onPairChanged: {
         failed = false
+        clockSkew = false
         subscribe.restart()
     }
     Timer {
@@ -56,7 +58,10 @@ WallpaperItem {
                 city = result[0] || null
                 return
             }
-            if (name === request) failed = result.failed
+            if (name === request) {
+                failed = result.failed
+                clockSkew = failed && result.clockSkew === true
+            }
             if (!result.snapshot) return
             clock = Date.now()
             const next = Market.read(JSON.stringify(result.snapshot), clock/1000, symbol, symbol === "BTC" ? 0 : 2, period)
@@ -65,7 +70,10 @@ WallpaperItem {
                          || next.end > quote.end || quote.end > clock/1000 + 60))
                 quote = next
         } catch (error) {
-            if (name === request) failed = true
+            if (name === request) {
+                failed = true
+                clockSkew = false
+            }
         }
     }
 
@@ -84,9 +92,10 @@ WallpaperItem {
     Text {
         anchors.horizontalCenter: parent.horizontalCenter
         y: root.quote ? parent.height * 0.1 : (parent.height - height) / 2
-        visible: !root.quote || (root.failed && root.mismatch)
+        visible: root.clockSkew || !root.quote || (root.failed && root.mismatch)
         color: "#b2c2c6"
-        text: root.failed ? (root.ru ? "Нет данных · повтор через минуту" : "No data · retrying in one minute")
+        text: root.clockSkew ? (root.ru ? "Проверьте дату и время на компьютере" : "Check the system date and time")
+              : root.failed ? (root.ru ? "Нет данных · повтор через минуту" : "No data · retrying in one minute")
                           : (root.ru ? "Загрузка котировок…" : "Loading quotes…")
     }
 }

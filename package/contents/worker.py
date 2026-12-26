@@ -23,14 +23,18 @@ def poll(directory, symbol, period, read_only=False):
         age = time.time() - os.fstat(lock.fileno()).st_mtime
         lock.seek(0)
         state = lock.read()
+        if 0 <= age < 50 and state == "clock":
+            return dict(snapshot=cached, failed=True, clockSkew=True)
         if 0 <= age < 50 and (state == "failed" or (state == "ok" and cached)):
             return dict(snapshot=cached, failed=state == "failed")
         try:
             result = dict(snapshot=quotes.refresh(directory, symbol, period), failed=False)
+        except quotes.ClockSkewError:
+            result = dict(snapshot=cached, failed=True, clockSkew=True)
         except (ValueError, OSError):
             result = dict(snapshot=cached, failed=True)
         lock.truncate(0)
-        lock.write("failed" if result["failed"] else "ok")
+        lock.write("clock" if result.get("clockSkew") else "failed" if result["failed"] else "ok")
         lock.flush()
         return result
 
