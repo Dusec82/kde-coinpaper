@@ -1,4 +1,4 @@
-# Coinpaper Live for Plasma 6 · 0.1.2
+# Coinpaper Live for Plasma 6 · 0.1.3
 
 [Русский](README.ru.md) · [Bundled core](package/contents/core/origin.json) · [Credits](package/contents/core/ORIGIN.md)
 
@@ -7,7 +7,7 @@ Zen, Terminal or Blueprint and a 1H, 24H, 7D or 30D range for each display.
 
 ![Aurora](docs/Aurora.png)
 
-[Download the wallpaper ZIP](https://github.com/Dusec82/kde-coinpaper/releases/download/v0.1.2/org.dusec.coinpaper-0.1.2.zip)
+[Download the wallpaper ZIP](https://github.com/Dusec82/kde-coinpaper/releases/download/v0.1.3/org.dusec.coinpaper-0.1.3.zip)
 
 <details>
 <summary>Other scenes with sample prices</summary>
@@ -20,11 +20,15 @@ Zen, Terminal or Blueprint and a 1H, 24H, 7D or 30D range for each display.
 
 </details>
 
-## What's new in 0.1.2
+## What's new in 0.1.3
 
-With Coinpaper Core 0.1.3, Landscape faces north for cities south of the equator. The Sun and Moon rise on the right and set on the left.
+This release includes Coinpaper Core 0.1.6. In Aurora, a halo highlights the latest price. The chart fill has crisp edges, avoiding vertical seams at fractional display scales.
 
-If quotes are unavailable and exchange clocks consistently disagree with your computer, the wallpaper suggests checking the system date and time. Each screen keeps its last available quote.
+- Blueprint keeps the HIGH and LOW labels clear of the reticle.
+- Terminal highlights price updates and shows a price scale and a line at the current price.
+- In Landscape, the Sun and Moon light the mountain faces. Stars vary in brightness, and the beacon changes with the time of day. At night, moonlit slopes stand out against the mist. Clouds dim only the part of the Moon they cover.
+
+Pausing applies the chart colour immediately. Zen keeps its original appearance.
 
 ## Installation
 
@@ -36,7 +40,7 @@ and JetBrainsMono Nerd Font match the reference. No separate core installation i
 Download the wallpaper ZIP from the release assets and leave it compressed. In the download directory, run the following command as your desktop user without sudo.
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.2.zip
+kpackagetool6 -t Plasma/Wallpaper -i ./org.dusec.coinpaper-0.1.3.zip
 ```
 
 Open Wallpaper in System Settings and choose Coinpaper Live as the wallpaper type.
@@ -51,7 +55,7 @@ If a desktop widget covers the latest quote time, enable **Center quote time** f
 To update an existing installation, run
 
 ```sh
-kpackagetool6 -t Plasma/Wallpaper -u ./org.dusec.coinpaper-0.1.2.zip
+kpackagetool6 -t Plasma/Wallpaper -u ./org.dusec.coinpaper-0.1.3.zip
 ```
 
 Sign out of Plasma and back in to load the new version. If you extracted the ZIP, open the folder containing `metadata.json` and `contents/` and use `.` in place of the archive name. If the error shows an empty plugin name, check the file path. List installed wallpapers with `kpackagetool6 -t Plasma/Wallpaper -l`.
